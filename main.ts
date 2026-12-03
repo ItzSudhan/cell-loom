@@ -1,9 +1,9 @@
 F=require('fs');T=v=>v<'$'?eval('throw v+""'):v;D=TRUE=!0;FALSE=!1
 S=v=>(v=T(v)??'').at?v:v===+v?+v.toPrecision(15)+'':v?'TRUE':'FALSE'
-Q=(a,o,b)=>o?(b.at&&([a,b]=(a+[,b]).toLowerCase().split`,`),o.includes(a<b?'<':a>b?'>':'=')):a
-W=(f,t=T)=>(...a)=>f(...a.flat(2).filter(v=>t(v)===+v))
-SUM=W((...a)=>eval(a.join`+`));AVERAGE=W((...a)=>SUM(...a)/a.length);MIN=W(Math.min);MAX=W(Math.max)
-COUNT=W((...a)=>a.length,Q)
+Q=(a,o,b)=>o?(b.at&&([a,b]=(a+[,b]).toLowerCase().split`,`),!!o.match(a<b?'<':a>b?'>':'=')):a
+W=(f,t=T)=>(...a)=>f(a.flat(2).filter(v=>t(v)===+v))
+SUM=W(a=>eval(a.join`+`));AVERAGE=W(a=>SUM(a)/a.length);MIN=W(a=>Math.min(...a));MAX=W(a=>Math.max(...a))
+COUNT=W(a=>a.length,Q)
 VLOOKUP=(v,q,c,b)=>INDEX(q,MATCH(v,q,b),c)
 INDEX=(q,r,c)=>r?q[r-1]?.[c-1|0]??T`#REF!`:-q
 MATCH=(v,q,t=1)=>q.findLastIndex(([x])=>x==v|t&x<v)+1||T`#N/A`
