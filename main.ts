@@ -6,7 +6,7 @@ SUM=W((...a)=>eval(a.join`+`));AVERAGE=W((...a)=>SUM(...a)/a.length);MIN=W(Math.
 COUNT=W((...a)=>a.length,Q)
 VLOOKUP=(v,q,c,b)=>INDEX(q,MATCH(v,q,b),c)
 INDEX=(q,r,c)=>q[r-1]?.[c-1|0]??T(r?'#REF!':'#VALUE!')
-MATCH=(v,q,t=1)=>q.findLastIndex(([x])=>t?x<=v:x==v)+1||T`#N/A`
+MATCH=(v,q,t=1)=>q.findLastIndex(([x])=>x==v|t&x<v)+1||T`#N/A`
 CONCAT=(...a)=>a.flat(2).map(S).join``
 LEFT=(x,n)=>S(x).slice(0,n);RIGHT=(x,n=1)=>S(x).slice(-n);LEN=x=>S(x).length
 DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+new Date((x-25569)*864e5).toJSON().split(/\D/)[k])
