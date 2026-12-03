@@ -1,4 +1,4 @@
-F=require('fs');T=v=>v<'$'?eval('throw v+""'):v;D=TRUE=!0;FALSE=!1
+F=require('fs');T=v=>v<'$'?eval('throw v'):v;D=TRUE=!0;FALSE=!1
 S=v=>(v=T(v)??'').at?v:v===+v?+v.toPrecision(15)+'':v?'TRUE':'FALSE'
 Q=(a,o,b)=>o?(b.at&&([a,b]=(a+[,b]).toLowerCase().split`,`),!!o.match(a<b?'<':a>b?'>':'=')):a
 W=(f,t=T)=>(...a)=>f(a.flat(2).filter(v=>t(v)===+v))
