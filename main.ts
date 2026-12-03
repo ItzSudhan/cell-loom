@@ -1,4 +1,4 @@
-F=require('fs');T=v=>v<'$'?eval('throw v+""'):v;K=[D=TRUE=!0,FALSE=!1]
+F=require('fs');T=v=>v<'$'?eval('throw v+""'):v;D=TRUE=!0;FALSE=!1
 S=v=>(v=T(v)??'').big?v:v===+v?+v.toPrecision(15)+'':v?'TRUE':'FALSE'
 Q=(a,o,b)=>o?(b.big&&([a,b]=(a+[,b]).toLowerCase().split`,`),o.includes(a<b?'<':a>b?'>':'=')):a
 W=(f,t=T)=>(...a)=>f(...a.flat(2).filter(v=>t(v)===+v))
@@ -13,6 +13,6 @@ DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+
 g=(k,[a,r,b,s]=k.match(/[A-Z]|\d+/g))=>s?[...Array(s-r+1)].map(_=>[...(a+'BCD').split(b)[0]+b].map(j=>R(j+~-r),r++)):T(R(a+r))
 R=(k,f=V[k])=>f?.call?eval("f==R&&T`#CIRC!`;V[k]=R;try{(v=f())-v!=0&&!v.big&&(v=/\\/[0(]/.test(f)?'#DIV/0!':v==v?'#NUM!':'#VALUE!')}catch(e){v=e.big?e:'#NAME?'}V[k]=v"):f
 for(d of F.readdirSync(I='/input/')){V=[]
-for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	(\W?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|18\d\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m[4]?'"TRUE"&':1).replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|(--|&)|[<>=]+|[,)^%]/g,(m,f,r,p)=>r?`g('${m}')`:p?'+':f?(K[++D]=m=='IF('&&2)?'(Q(':m:m<')'?'/100':m<','?D--&&m:m<'-'?K[D]?--K[D]?')>0?':':':m:m>'?'?'**':`,'${m}',`)+')'):e?c:global[c]??(+c||c)
+for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	(\W?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|18\d\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m[4]?'"TRUE"&':1).replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|(--|&)|[<>=]+|[,)^%]/g,(m,f,r,p)=>r?`g('${m}')`:p?'+':f?(T[++D]=m=='IF('&&2)?'(Q(':m:m<')'?'/100':m<','?D--&&m:m<'-'?T[D]?--T[D]?')>0?':':':m:m>'?'?'**':`,'${m}',`)+')'):e?c:global[c]??(+c||c)
 F.mkdirSync(o='/output/'+d);F.writeFileSync(o+'/values.txt',V.map(k=>`${k}	${(v=R(k)).big?v<'$'?v:`"${v}"`:S(v)}`).join`
 `)}
