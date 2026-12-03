@@ -1,8 +1,8 @@
 F=require('fs');T=v=>{if(v<'$')throw v+'';return v};K=[TRUE=!0,FALSE=!1,D=0]
 S=v=>(v=T(v)??'').big?v:v===+v?+v.toPrecision(15)+'':v?'TRUE':'FALSE'
-Q=(a,o,b)=>o?([a,b]=[a,b].map(v=>v?.big?v.toLowerCase():b.big?'':v),o.includes(a<b?'<':a>b?'>':'=')):a
+Q=(a,o,b)=>o?([a,b]=[a,b].map(v=>b.big?(v+'').toLowerCase():v),o.includes(a<b?'<':a>b?'>':'=')):a
 W=(f,t=T)=>(...a)=>f(...a.flat(2).filter(v=>t(v)===+v))
-SUM=W((...a)=>eval(a.join`+`));AVERAGE=(...a)=>SUM(...a)/COUNT(...a);MIN=W(Math.min);MAX=W(Math.max)
+SUM=W((...a)=>eval(a.join`+`));AVERAGE=W((...a)=>SUM(...a)/a.length);MIN=W(Math.min);MAX=W(Math.max)
 COUNT=W((...a)=>a.length,Q)
 VLOOKUP=(v,q,c,b)=>INDEX(q,MATCH(v,q,b),c)
 INDEX=(q,r,c)=>q[r-1]?.[c-1|0]??T(r?'#REF!':'#VALUE!')
