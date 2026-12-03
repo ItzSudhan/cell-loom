@@ -13,6 +13,6 @@ DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+
 g=(k,[a,r,b,s]=k.match(/[A-Z]|\d+/g))=>s?[...Array(s-r+1)].map(_=>[...(a+'BCD').split(b)[0]+b].map(j=>R(j+~-r),r++)):T(R(a+r))
 R=(k,f=V[k])=>f?.call?eval("f==R&&T`#CIRC!`;V[k]=R;try{(v=f()??0)-v!=0&&!v.big&&(v=/\\/[0(]/.test(f)?'#DIV/0!':v==v?'#NUM!':'#VALUE!')}catch(e){v=e.big?e:'#NAME?'}V[k]=v"):f
 for(d of F.readdirSync(I='/input/')){V=[]
-for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	(\W?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|E\(18\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/--|TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m>'T'?m[4]?'"TRUE"&':1:'+').replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|[<>=]+|[&,)^%]/g,(m,f,r)=>r?`g('${m}')`:f?(K[++D]=m=='IF('&&2)?'(Q(':m:m==','?K[D]?--K[D]?')>0?':':':m:m==')'?D--&&m:{'^':'**','%':'/100','&':"+''+"}[m]||`,'${m}',`)+')'):e?c:global[c]??(+c||c)
+for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	(\W?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|E\(18\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m[4]?'"TRUE"&':1).replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|--|[<>=]+|[&,)^%]/g,(m,f,r)=>r?`g('${m}')`:f?(K[++D]=m=='IF('&&2)?'(Q(':m:m==','?K[D]?--K[D]?')>0?':':':m:m==')'?D--&&m:{'--':'+','^':'**','%':'/100','&':"+''+"}[m]||`,'${m}',`)+')'):e?c:global[c]??(+c||c)
 F.mkdirSync(o='/output/'+d);F.writeFileSync(o+'/values.txt',V.map(k=>`${k}	${(v=R(k)).big?v<'$'?v:`"${v}"`:S(v)}`).join`
 `)}
