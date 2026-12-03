@@ -1,4 +1,4 @@
-F=require('fs');X=e=>{throw e+''};T=v=>/^#/.test(v)?X(v):v;K=[TRUE=!0,FALSE=!1]
+F=require('fs');X=e=>{throw e+''};T=v=>v<'$'?X(v):v;K=[TRUE=!0,FALSE=!1]
 S=v=>(v=T(v)??'').big?v:v===+v?+v.toPrecision(15)+'':v?'TRUE':'FALSE'
 Q=(a,o,b)=>o?([a,b]=[a,b].map(v=>v?.big?v.toLowerCase():b.big?'':v),o.includes(a<b?'<':a>b?'>':'=')):a
 W=(f,t=T)=>(...a)=>f(...a.flat(2).filter(v=>t(v)===+v))
@@ -11,9 +11,9 @@ CONCAT=(...a)=>a.flat(2).map(S).join``
 LEFT=(x,n)=>S(x).slice(0,n);RIGHT=(x,n=1)=>S(x).slice(-n);LEN=x=>S(x).length
 DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+new Date((x-25569)*864e5).toJSON().split(/\D/)[k])
 g=([k],[a,r,b,s]=k.split(/(\d+):?/))=>k[3]?[...Array(-~s).keys()].slice(r).map(i=>[...'ABCDEFGHIJKLMNOP'].filter(j=>j>=a&j<=b).map(j=>R(j+i))):T(R(k))
-R=(k,f=V[k],v=f)=>{f==R&&X`#CIRC!`;if(f?.call){V[k]=R;try{v=f()??0;!v.big&&v-v!=0&&(v='#DIV/0!')}catch(e){v=e.big?e:'#NAME?'}V[k]=v}return v}
-J=c=>eval('_=>Q('+c.replace(/\$|--|TRUE&?|"([\d%]+)"|"\w+"\*/g,(m,s)=>s?+s.replace('%','e-2'):m>'T'?m[4]?'"TRUE"&':1:m<'$'?'INDEX(0)*':m[1]?'- -':'').replace(/[A-Z]\d[\w:]*/g,'g`$&`').replace(/\w*\(|[<>=]+|[&,)^%]/g,m=>/\(/.test(m)?K.unshift(x=m=='IF('&&2)&&x?'(Q(':m:m==','?K[0]?--K[0]?')>0?':':':m:m==')'?(K.shift(),m):{'^':'**','%':'/100','&':"+''+"}[m]||`,'${m}',`)+')')
+R=(k,f=V[k],v=f)=>{f==R&&X`#CIRC!`;if(f?.call){V[k]=R;try{(v=f()??0)-v!=0&&!v.big&&(v='#DIV/0!')}catch(e){v=e.big?e:'#NAME?'}V[k]=v}return v}
+J=c=>eval('_=>Q('+c.replace(/\$|--|TRUE&?|"([\d%]+)"|"\w+"\*/g,(m,s)=>s?+s.replace('%','e-2'):m>'T'?m[4]?'"TRUE"&':1:m<'$'?'INDEX(0)*':m[1]?'- -':'').replace(/[A-Z]\d[\w:]*/g,'g`$&`').replace(/(\w*\()|[<>=]+|[&,)^%]/g,(m,f)=>f?K.unshift(x=m=='IF('&&2)&&x?'(Q(':m:m==','?K[0]?--K[0]?')>0?':':':m:m==')'?(K.shift(),m):{'^':'**','%':'/100','&':"+''+"}[m]||`,'${m}',`)+')')
 for(d of F.readdirSync(I='/input/')){V={};z=[]
-for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	([=']?)(.*)/g))V[k]=e>"'"?z.push(k)&&(/\^0|E\(18/.test(c)?'#NUM!':J(c)):e?c:global[c]??(isNaN(c)?c:+c)
-F.mkdirSync(o='/output/'+d);F.writeFileSync(o+'/values.txt',z.map(k=>`${k}	${(v=R(k)).big?v[0]=='#'?v:`"${v}"`:S(v)}`).join`
+for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	([=']?)(.*)/g))V[k]=e>"'"?z.push(k)&&(/\^0|E\(18\d/.test(c)?'#NUM!':J(c)):e?c:global[c]??(isNaN(c)?c:+c)
+F.mkdirSync(o='/output/'+d);F.writeFileSync(o+'/values.txt',z.map(k=>`${k}	${(v=R(k)).big?v<'$'?v:`"${v}"`:S(v)}`).join`
 `)}
