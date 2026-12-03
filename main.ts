@@ -10,7 +10,7 @@ MATCH=(v,q,t=1)=>q.findLastIndex(([x])=>x==v|t&x<v)+1||T`#N/A`
 CONCAT=(...a)=>a.flat(2).map(S).join``
 LEFT=(x,n)=>S(x).slice(0,n);RIGHT=(x,n=1)=>S(x).slice(-n);LEN=x=>S(x).length
 DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+new Date(0,0,x,-12).toJSON().split(/\D/)[k])
-g=(k,[a,r,b,s]=k.split(/(\d+):?/))=>k[3]?[...Array(s-r+1)].map(_=>[...'ABCDEFGHIJKLMNOP'].filter(j=>j>=a&j<=b).map(j=>R(j+~-r),r++)):T(R(k))
+g=(k,[a,r,b,s]=k.split(/(\d+):?/))=>k[3]?[...Array(s-r+1)].map(_=>[...(a+'BCD').split(b)[0]+b].map(j=>R(j+~-r),r++)):T(R(k))
 R=(k,f=V[k])=>f?.call?eval("f==R&&T`#CIRC!`;V[k]=R;try{(v=f()??0)-v!=0&&!v.big&&(v=/\\/[0(]/.test(f)?'#DIV/0!':'#NUM!')}catch(e){v=e.big?e:'#NAME?'}V[k]=v"):f
 for(d of F.readdirSync(I='/input/')){V=[]
 for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	([=']?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|E\(18\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/\$|--|TRUE&?|"([\d%]+)"|"\w+"\*/g,(m,s)=>s?s:m>'T'?m[4]?'"TRUE"&':1:m<'$'?'INDEX(0)*':m[1]?'+':'').replace(/(\w*\()|([A-Z]\d[\w:]*)|[<>=]+|[&,)^%]/g,(m,f,r)=>r?`g('${m}')`:f?(K[++D]=m=='IF('&&2)?'(Q(':m:m==','?K[D]?--K[D]?')>0?':':':m:m==')'?D--&&m:{'^':'**','%':'/100','&':"+''+"}[m]||`,'${m}',`)+')'):e||isNaN(c)?global[c]??c:+c
