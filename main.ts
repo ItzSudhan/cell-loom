@@ -12,7 +12,5 @@ LEFT=(x,n)=>x.slice(0,n);RIGHT=(x,n=1)=>x.slice(-n);LEN=x=>S(x).length
 DATE=(y,m,d)=>Date.UTC(y,m-1,d)/864e5+25569;[YEAR,MONTH,DAY]=[0,1,2].map(k=>x=>+new Date(0,0,x,-12).toJSON().split(/\D/)[k])
 g=(k,[a,r,b,s]=k.match(/[A-Z]|\d+/g))=>s?[...Array(s-r+1)].map(_=>[...(a+'BCD').split(b)[0]+b].map(j=>R(j+~-r),r++)):T(R(a+r))
 R=(k,f=V[k])=>f?.call?eval("f==R&&T`#CIRC!`;V[k]=R;try{(v=f())-v!=0&&!v.at&&(v=/\\/[0(]/.test(f)?'#DIV/0!':v==v?'#NUM!':'#VALUE!')}catch(e){v=e.at?e:'#NAME?'}V[k]=v"):f
-for(d of F.readdirSync(I='/input/')){V=[]
-for([,k,e,c]of(F.readFileSync(I+d+'/workbook.txt')+'').matchAll(/(.+)	(\W?)(.*)/g))V[k]=e>"'"?V.push(k)&&/\^0|18\d\d/.test(c)?'#NUM!':eval('_=>Q('+c.replace(/TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m[4]?'"TRUE"&':1).replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|(--|&)|[<>=]+|[,)^%]/g,(m,f,r,p)=>r?`g('${m}')`:p?'+':f?(T[++D]=m=='IF('&&2)?'(Q(':m:m<')'?'/100':m<','?D--&&m:m<'-'?T[D]?--T[D]?')>0?':':':m:m>'?'?'**':`,'${m}',`)+')'):e?c:global[c]??(+c||c)
-F.mkdirSync(o='/output/'+d);F.writeFileSync(o+'/values.txt',V.map(k=>k+'	'+((v=R(k)).at?v<'$'?v:`"${v}"`:S(v))).join`
-`)}
+F.readdirSync(I='/input/').map(d=>(V=[],(F.readFileSync(I+d+'/workbook.txt')+'').replace(/(.+)	(\W?)(.*)/g,(_,k,e,c)=>V[k]=e>"'"?V.push(k)&&/\^0|18\d\d/.test(c)?'#NUM!':eval(`_=>Q(${c.replace(/TRUE&?|"([\d%]+)"/g,(m,s)=>s?s:m[4]?'"TRUE"&':1).replace(/(\w*\()|([$A-Z]+\d[\w:$]*)|(--|&)|[<>=]+|[,)^%]/g,(m,f,r,p)=>r?`g('${m}')`:p?'+':f?(T[++D]=m=='IF('&&2)?'(Q(':m:m<')'?'/100':m<','?D--&&m:m<'-'?T[D]?--T[D]?')>0?':':':m:m>'?'?'**':`,'${m}',`)})`):e?c:global[c]??(+c||c)),F.mkdirSync(o='/output/'+d),F.writeFileSync(o+'/values.txt',V.map(k=>k+'	'+((v=R(k)).at?v<'$'?v:`"${v}"`:S(v))).join`
+`)))
